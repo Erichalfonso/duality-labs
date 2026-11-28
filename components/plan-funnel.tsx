@@ -40,7 +40,7 @@ const GATE = QUESTION_COUNT + 1
 const RESULT = GATE + 1
 
 const SCREENS: Record<number, string> = {
-  0: '01_name', 1: '02_firm_type', 2: '03_headcount', 3: '04_tasks', 4: '05_follow_up', 5: '06_tools',
+  0: '01_start', 1: '02_firm_type', 2: '03_headcount', 3: '04_tasks', 4: '05_follow_up', 5: '06_tools',
   6: '07_ai_use', 7: '08_hours', [GATE]: '09_contact', [RESULT]: '10_roadmap',
 }
 
@@ -133,8 +133,7 @@ export default function PlanFunnel() {
       tools: current.tools.includes(tool) ? current.tools.filter((t) => t !== tool) : [...current.tools, tool],
     }))
 
-  const start = (e: React.FormEvent) => {
-    e.preventDefault()
+  const start = () => {
     track('start')
     setStep(1)
   }
@@ -214,13 +213,9 @@ export default function PlanFunnel() {
               Get your free AI roadmap in <span className="bg-[#FFD60A] px-1.5 rounded">60 seconds.</span>
             </h1>
 
-            <form onSubmit={start} className="space-y-3">
-              <h2 className="text-xl mb-3">What&apos;s your <span className="font-extrabold">first name?</span></h2>
-              <input value={answers.firstName} onChange={(e) => set({ firstName: e.target.value })} required autoComplete="given-name" aria-label="First name" placeholder="First name" className={`${inputClass} sm:mx-auto sm:max-w-[420px]`} />
-              <div className="pt-2 sm:mx-auto sm:max-w-[420px]">
-                <button type="submit" className={primaryClass}>Let&apos;s start</button>
-              </div>
-            </form>
+            <div className="sm:mx-auto sm:max-w-[420px]">
+              <button type="button" onClick={start} className={primaryClass}>Let&apos;s start</button>
+            </div>
 
             {sample}
 
@@ -353,8 +348,9 @@ export default function PlanFunnel() {
           <div className="text-center">
             <p className="font-mono text-sm text-[#22C55E] mb-3">✓ All {QUESTION_COUNT} questions done</p>
             <form onSubmit={finish} className="space-y-3">
-              <h1 className="text-[28px] sm:text-4xl font-extrabold tracking-tight leading-[1.15] mb-5">Where should we send your roadmap, {answers.firstName}?</h1>
-              <input name="email" type="email" required autoFocus defaultValue={email} autoComplete="email" aria-label="Work email" placeholder="Work email" className={inputClass} />
+              <h1 className="text-[28px] sm:text-4xl font-extrabold tracking-tight leading-[1.15] mb-5">Where should we send your roadmap?</h1>
+              <input value={answers.firstName} onChange={(e) => set({ firstName: e.target.value })} required autoFocus autoComplete="given-name" aria-label="First name" placeholder="First name" className={inputClass} />
+              <input name="email" type="email" required defaultValue={email} autoComplete="email" aria-label="Work email" placeholder="Work email" className={inputClass} />
               <input
                 name="phone"
                 type="tel"
