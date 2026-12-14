@@ -20,6 +20,7 @@ export default function Footer() {
               <Link href="/about" className="font-mono text-xs text-text-secondary hover:text-text transition-colors">About</Link>
               <Link href="/blog" className="font-mono text-xs text-text-secondary hover:text-text transition-colors">Blog</Link>
               <Link href="/privacy" className="font-mono text-xs text-text-secondary hover:text-text transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="font-mono text-xs text-text-secondary hover:text-text transition-colors">Terms of Use</Link>
             </div>
           </div>
           <div>

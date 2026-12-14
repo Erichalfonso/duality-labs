@@ -72,7 +72,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date('2026-10-18'),
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date('2026-12-14'),
       changeFrequency: 'yearly',
       priority: 0.2,
     },

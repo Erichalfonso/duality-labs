@@ -34,6 +34,16 @@ const sections = [
     ],
   },
   {
+    heading: 'Client software and connected accounts',
+    body: [
+      'This section applies if you are a client and connect your accounts to software we run for you, such as Close Agent, our month-end close assistant for QuickBooks Online.',
+      'What we access. With the approval of an administrator of your QuickBooks Online company, Close Agent reads accounting data from that company, such as your general ledger, accounts, transactions, and the names of customers and vendors that appear in them. We never see your QuickBooks password. Intuit gives us an access key for your company only.',
+      'How we use it. We use this data only to prepare your month-end close for your review. We do not sell it, use it for advertising, or use it to train AI models. To prepare proposals, parts of this data are processed by our AI provider, Anthropic, on our behalf.',
+      'Who can see it. Only the people at Duality Labs working on your engagement, and the service providers we need to run the software.',
+      'Disconnecting and deletion. You can disconnect at any time from the Apps section of your QuickBooks Online settings or by emailing ops@dualitylabs.ai. Once disconnected, we can no longer access your books. On request, we delete the data we hold from your connected accounts, unless the law requires us to keep it.',
+    ],
+  },
+  {
     heading: 'Calls and text messages',
     body: [
       'If you give us your phone number in the quiz, you agree that we may call or text you about your plan and our services, including by automated means. Message and data rates may apply. Consent is not a condition of buying anything. Reply STOP to any text to opt out, or HELP for help. We do not sell or share your phone number for anyone else’s marketing.',
@@ -124,7 +134,7 @@ export default function PrivacyPage() {
                   <a href="mailto:ops@dualitylabs.ai" className="text-accent hover:underline">ops@dualitylabs.ai</a>.
                 </p>
                 <p className="font-mono text-xs uppercase tracking-widest text-text-secondary">
-                  Effective November 12, 2026
+                  Effective December 14, 2026
                 </p>
               </div>
             </div>
